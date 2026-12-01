@@ -57,7 +57,43 @@
 | Tkinter、Pillow | 圖形介面與影像預覽 |
 | Matplotlib | 命令列圖片分析的比較圖輸出 |
 
-## 五、安裝與執行（Setup and Usage）
+## 五、模型來源（Model Sources）
+
+### 1. YOLO — 病床物件偵測
+
+本專案採用 Ultralytics 所開發的輕量化 YOLO 模型，利用 COCO Dataset 預訓練權重辨識影像中的病床（Bed），取得病床的空間位置及區域範圍，作為後續人體與病床相對位置分析的依據。
+
+- 開發團隊：Ultralytics
+- 建議模型：YOLOv8n / YOLOv8n-seg
+- 預訓練資料集：COCO Dataset
+- 官方 GitHub：https://github.com/ultralytics/ultralytics
+- Hugging Face：https://huggingface.co/Ultralytics/YOLOv8
+- 官方文件：https://docs.ultralytics.com/
+- COCO Dataset：https://cocodataset.org/
+
+### 2. U-Net — 病床影像分割
+
+本專案另採用工作坊中自行訓練的 U-Net 病床分割模型，透過語意分割（Semantic Segmentation）取得病床的像素級區域資訊，作為病床定位及人體與病床重疊程度分析的依據。
+
+- 模型架構：U-Net
+- 輸入影像尺寸：128 × 128（依模型資料夾命名推定）
+- 開發框架：TensorFlow / Keras
+- 模型權重：`病床分割模型.keras`
+- 模型來源：114-2 AI 智慧醫療三日工作坊，第 03 組
+- 原始論文：[U-Net: Convolutional Networks for Biomedical Image Segmentation](https://arxiv.org/abs/1505.04597)
+
+### 3. MediaPipe Pose — 人體姿態估計
+
+本專案採用 Google 所開發的 MediaPipe Pose 人體姿態估計技術，取得人體 33 個骨架關鍵點（Pose Landmarks），並透過關節座標計算人體關節角度、軀幹傾斜角度、人體移動速度及人體與病床之間的相對空間關係，作為後續行為判斷的依據。
+
+- 開發團隊：Google
+- 模型架構：BlazePose
+- 人體骨架關鍵點數量：33
+- 官方 GitHub：https://github.com/google-ai-edge/mediapipe
+- 官方文件：https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+- 原始論文：[BlazePose: On-device Real-time Body Pose Tracking](https://arxiv.org/abs/2006.10204)
+
+## 六、安裝與執行（Setup and Usage）
 
 ### 安裝套件
 
@@ -84,5 +120,12 @@ python predict_image_gui.py
 python predict_video_gui.py
 python predict_webcam_gui.py
 ```
+
+## 參考文獻（References）
+
+1. Ultralytics. YOLOv8. https://github.com/ultralytics/ultralytics
+2. Lin, T. Y., et al. (2014). Microsoft COCO: Common Objects in Context. https://arxiv.org/abs/1405.0312
+3. Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. https://arxiv.org/abs/1505.04597
+4. Bazarevsky, V., et al. (2020). BlazePose: On-device Real-time Body Pose Tracking. https://arxiv.org/abs/2006.10204
 
 圖片版開啟後，按 **Select Image** 選取圖片，再按 **Analyze**。勾選 **Show YOLO person box** 可顯示人體偵測框
