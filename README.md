@@ -76,21 +76,21 @@
 
 ## 六、專案資訊（Project Information）
 
-## 專案功能
+### 專案功能
 
 - **圖片分析**：選取圖片，在 GUI 查看病床遮罩、人體骨架與離床風險
 - **影片分析**：逐幀處理預錄影片，可使用 GUI 預覽，或使用命令列輸出標註影片
 - **即時攝影機**：即時顯示病床區域、人體骨架和風險等級
 - **風險分級**：依人體關節與病床區域的相對位置分為 `LOW`、`MEDIUM`、`HIGH`。資訊不足時，依執行模式顯示 `UNKNOWN` 或 `N/A`
 
-## 分析流程
+### 分析流程
 
 1. **YOLO** 偵測病床與人體，提供病床框和人體位置
 2. **U-Net** 產生病床遮罩，並以 YOLO 的病床框限制遮罩範圍
 3. **MediaPipe Pose** 擷取人體關節，將骨架疊加到畫面上
 4. **規則式風險評估** 根據關節與床區的重疊、肢體是否越過床緣、估計的身體中心位置與軀幹角度計算風險
 
-## 安裝
+### 安裝
 
 在專案根目錄執行。使用 GUI 的 Python 環境需提供 Tkinter
 
@@ -106,9 +106,9 @@ python -m pip install -r requirements.txt
 | `yolo26n-seg.pt` | YOLO 病床與人體偵測。 |
 | `pose_landmarker_lite.task` | 使用 MediaPipe Tasks API 時的姿態模型。 |
 
-## 執行
+### 執行
 
-### 圖形介面
+#### 圖形介面
 
 ```powershell
 python predict_image_gui.py
