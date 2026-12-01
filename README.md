@@ -60,21 +60,7 @@
 - NumPy：座標運算及特徵處理
 - Tkinter：圖形化使用者介面
 
-## 五、未來發展（Future Work）
-
-目前專案主要著重於病床辨識、人體姿態估計及影像分析流程的建立。未來將進一步導入時間序列分析與行為辨識技術，以提升系統在智慧醫療照護場域中的應用價值。
-
-- 多視角攝影機資訊融合（Multi-Camera Fusion）
-- 人體與病床相對位置的定量分析
-- 時間卷積網路（Temporal Convolutional Network, TCN）
-- 空間時間圖卷積網路（Spatial-Temporal Graph Convolutional Network, ST-GCN）
-- 躺臥、翻身、坐起及離床等行為辨識
-- 跌倒與墜床等異常行為偵測
-- 即時警報與護理站通知系統
-- 模型輕量化與即時推論效能最佳化
-- 臨床場域測試與系統效能驗證
-
-## 六、專案資訊（Project Information）
+## 五、專案資訊（Project Information）
 
 ### 專案功能
 
