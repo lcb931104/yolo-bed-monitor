@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Model weights and local data
+*.keras
+*.keras 的副本
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.task
+*.onnx
+*.tflite
+/data/
+/datasets/
+/outputs/
+/runs/
+
+# Local images and recordings
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.JPG
+*.JPEG
+*.PNG
+*.BMP
+*.TIF
+*.TIFF
+*.MP4
+*.AVI
+*.MOV
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

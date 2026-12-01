@@ -1,0 +1,7 @@
+tensorflow
+opencv-python
+numpy
+matplotlib
+mediapipe
+pillow
+ultralytics==8.4.22
